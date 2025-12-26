@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background: linear-gradient(135deg, #00064a 0%, #01095e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header-nav {
+            background: rgba(1, 9, 94, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        h1{
+            background: linear-gradient(45deg, #0158ff, #44ff44);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .container {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .login-card {
+            background: rgba(6, 41, 131, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(1, 88, 255, 0.3);
+        }
+        .form h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            text-shadow: 0 0 20px rgba(1, 88, 255, 0.5);
+        }
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .input-group label {
+            color: #44ff44;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(1, 88, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .form input:focus {
+            outline: none;
+            border-color: #0158ff;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(1, 88, 255, 0.4);
+        }
+        .form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .form button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0158ff, #01095e);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(1, 88, 255, 0.4);
+            margin-top: 10px;
+        }
+        .form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(1, 88, 255, 0.6);
+            background: linear-gradient(135deg, #01095e, #0158ff);
+        }
+        #login-message {
+            color: white;
+            margin-top: 15px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .signup-link {
+            color: white;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+        }
+        .signup-link a {
+            color: #44ff44;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .signup-link a:hover {
+            color: #0158ff;
+            text-decoration: underline;
+        }
+        .footer{
+            text-align: center;
+            background: linear-gradient(135deg, #01095e, #00064a);
+            color: white;
+            padding: 30px 20px;
+            margin-top: auto;
+            border-top: 3px solid #0158ff;
+        }
+        .footer ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer a:hover {
+            color: #44ff44;
+        }
+        @media screen and (max-width: 768px) {
+            .container {
+                max-width: 90%;
+                margin: 30px auto;
+            }
+            .login-card {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .form h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+    <title>Login - Swappypify</title>
+</head>
+<body>
+    <div class="header-nav">
+        <h1>Swappypify</h1>
+    </div>
+    
+    <div class="container">
+        <div class="login-card">
+            <form id="login-form" class="form">
+                <h2>🔐 Welcome Back</h2>
+                <div class="input-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit">Login</button>
+                <div id="login-message"></div>
+                <p class="signup-link">
+                    Don't have an account? <a href="signup.html">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+      
+    <footer>
+        <div class="footer">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="all.html">All Products</a></li>
+                <li><a href="newproducts.html">New Arrivals</a></li>
+                <li><a href="Sell.html">Sale</a></li>
+            </ul>
+            <p>Help: Swappypifysupport@gmail.com</p>
+            <p><b>Swappypify</b> | © 2023</p>
+        </div>
+    </footer> 
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const messageDiv = document.getElementById('login-message');
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                messageDiv.style.background = 'rgba(68, 255, 68, 0.2)';
+                messageDiv.style.color = '#44ff44';
+                messageDiv.textContent = '✓ Login successful! Redirecting...';
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                messageDiv.style.background = 'rgba(255, 68, 68, 0.2)';
+                messageDiv.style.color = '#ff4444';
+                messageDiv.textContent = '✗ Invalid email or password!';
+            }
+        });
+    </script>
+</body>
+</html>

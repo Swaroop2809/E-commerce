@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #00064a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        h1 {
+            color: white;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+        li a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+        .user-info {
+            background-color: #01095e;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-left: 20px;
+        }
+        .logout-btn {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .cart-section {
+            background-color: #01095e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .cart-item {
+            background-color: #062983;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .cart-item-details {
+            flex: 1;
+            min-width: 200px;
+        }
+        .cart-item-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .cart-item button {
+            background-color: #0158ff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cart-item button:hover {
+            background-color: #00064a;
+        }
+        .remove-btn {
+            background-color: #ff4444 !important;
+        }
+        .cart-summary {
+            background-color: #062983;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .checkout-btn {
+            background-color: #44ff44;
+            color: #00064a;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .checkout-btn:hover {
+            background-color: #33dd33;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            color: #ccc;
+        }
+        .payment-methods {
+            background-color: #01095e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .payment-option {
+            background-color: #062983;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .payment-option:hover {
+            border-color: #0158ff;
+        }
+        .payment-option.selected {
+            border-color: #44ff44;
+        }
+        .footer {
+            text-align: center;
+            background-color: #01095e;
+            color: white;
+            padding: 45px;
+            margin-top: 50px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #062983, #01095e);
+            margin: 5% auto;
+            padding: 30px;
+            border: 2px solid #0158ff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            color: #44ff44;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            color: #44ff44;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid rgba(1, 88, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #0158ff;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .confirm-btn {
+            background: linear-gradient(135deg, #44ff44, #00ff88);
+            color: #00064a;
+        }
+        .cancel-btn {
+            background: #ff4444;
+            color: white;
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav {
+                width: 100%;
+                margin-top: 10px;
+            }
+            ul {
+                flex-wrap: wrap;
+            }
+            .user-info {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cart-item-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: space-between;
+            }
+            .dashboard-content {
+                padding: 10px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+            li a {
+                font-size: 12px;
+                padding: 5px;
+            }
+            .cart-item-actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .cart-item button {
+                width: 100%;
+            }
+        }
+    </style>
+    <title>Dashboard - SwappyShopify</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Swappypify Dashboard</h1>
+        </header>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="all.html">ALL</a></li>
+                <li><a href="newproducts.html">NEW PRODUCTS</a></li>
+                <li><a href="Sell.html">SALE</a></li>
+            </ul>
+            <div class="user-info">
+                <span id="user-name">User</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="cart-section">
+            <h2>My Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary" id="cart-summary" style="display: none;">
+                <h3>Cart Summary</h3>
+                <p>Total Items: <span id="total-items">0</span></p>
+                <p>Total Price: ₹<span id="total-price">0</span></p>
+            </div>
+        </div>
+
+        <div class="payment-methods" id="payment-section" style="display: none;">
+            <h2>Select Payment Method</h2>
+            <div class="payment-option" onclick="selectPayment('cod')">
+                <h3>💵 Cash on Delivery</h3>
+                <p>Pay when you receive your order</p>
+            </div>
+            <div class="payment-option" onclick="selectPayment('razorpay')">
+                <h3>💳 Online Payment (Razorpay)</h3>
+                <p>Pay securely using UPI, Cards, Net Banking</p>
+            </div>
+            <div class="payment-option" onclick="selectPayment('paypal')">
+                <h3>🌐 PayPal</h3>
+                <p>Pay using your PayPal account</p>
+            </div>
+            <button class="checkout-btn" onclick="processPayment()">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <!-- Delivery Details Modal -->
+    <div id="deliveryModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-header">📦 Delivery Details</h2>
+            <form id="deliveryForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address *</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pincode *</label>
+                    <input type="text" id="pincode" pattern="[0-9]{6}" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <input type="text" id="state" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="confirm-btn">Confirm Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <section>
+            <div class="footer">
+                <ul>
+                    <li><a href="#">Men's Clothing</a></li>
+                    <li><a href="#">Women's Clothing</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Bags & Backpacks</a></li>
+                </ul>
+                <p>Help: Swappypifysupport@gmail.com</p>
+                <p><b>Swappypify</b> |© 2023</p>
+            </div>
+        </section>
+    </footer>
+
+    <script>
+        let selectedPaymentMethod = '';
+
+        function checkAuth() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('user-name').textContent = currentUser.name;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+            const paymentSection = document.getElementById('payment-section');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart"><h3>Your cart is empty</h3><p>Add some products to get started!</p><a href="index.html" style="color: #0158ff;">Continue Shopping</a></div>';
+                cartSummary.style.display = 'none';
+                paymentSection.style.display = 'none';
+                return;
+            }
+
+            let totalItems = 0;
+            let totalPrice = 0;
+
+            cartItemsDiv.innerHTML = cart.map((item, index) => {
+                totalItems += item.quantity;
+                totalPrice += item.price * item.quantity;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h3>${item.name}</h3>
+                            <p>Price: ₹${item.price}</p>
+                            <p>Quantity: ${item.quantity}</p>
+                            <p><strong>Subtotal: ₹${item.price * item.quantity}</strong></p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button onclick="updateQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('total-items').textContent = totalItems;
+            document.getElementById('total-price').textContent = totalPrice;
+            cartSummary.style.display = 'block';
+            paymentSection.style.display = 'block';
+        }
+
+        function updateQuantity(index, change) {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function removeItem(index) {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            event.target.closest('.payment-option').classList.add('selected');
+        }
+
+        function processPayment() {
+            if (!selectedPaymentMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            document.getElementById('deliveryModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('deliveryModal').style.display = 'none';
+        }
+
+        document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const deliveryDetails = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                pincode: document.getElementById('pincode').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value
+            };
+            
+            localStorage.setItem('deliveryDetails', JSON.stringify(deliveryDetails));
+            closeModal();
+            completePayment(deliveryDetails);
+        });
+
+        function completePayment(deliveryDetails) {
+            const totalPrice = parseInt(document.getElementById('total-price').textContent);
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+            if (selectedPaymentMethod === 'cod') {
+                alert(`Order Confirmed!\n\nDelivering to:\n${deliveryDetails.fullName}\n${deliveryDetails.address}\n${deliveryDetails.city}, ${deliveryDetails.state} - ${deliveryDetails.pincode}\n\nAmount to pay on delivery: ₹${totalPrice}`);
+                localStorage.removeItem('cart');
+                loadCart();
+            } else if (selectedPaymentMethod === 'razorpay') {
+                const options = {
+                    key: 'rzp_test_1234567890',
+                    amount: totalPrice * 100,
+                    currency: 'INR',
+                    name: 'Swappypify',
+                    description: 'Purchase from Swappypify',
+                    handler: function (response) {
+                        alert(`Payment Successful!\n\nOrder will be delivered to:\n${deliveryDetails.fullName}\n${deliveryDetails.address}\n${deliveryDetails.city}, ${deliveryDetails.state} - ${deliveryDetails.pincode}\n\nPayment ID: ${response.razorpay_payment_id}`);
+                        localStorage.removeItem('cart');
+                        loadCart();
+                    },
+                    prefill: {
+                        name: deliveryDetails.fullName,
+                        email: currentUser.email,
+                        contact: deliveryDetails.phone
+                    },
+                    theme: {
+                        color: '#0158ff'
+                    }
+                };
+                const rzp = new Razorpay(options);
+                rzp.open();
+            } else if (selectedPaymentMethod === 'paypal') {
+                alert('Processing PayPal payment...');
+                setTimeout(() => {
+                    alert(`Payment Successful via PayPal!\n\nOrder will be delivered to:\n${deliveryDetails.fullName}\n${deliveryDetails.address}\n${deliveryDetails.city}, ${deliveryDetails.state} - ${deliveryDetails.pincode}`);
+                    localStorage.removeItem('cart');
+                    loadCart();
+                }, 2000);
+            }
+        }
+
+        checkAuth();
+        loadCart();
+    </script>
+</body>
+</html>
